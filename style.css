@@ -193,3 +193,29 @@ em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:0}
 .preview-nav button:hover{border-color:var(--mag)}
 #preview-modal-img{max-width:min(100%,1100px);max-height:calc(100svh - 110px);object-fit:contain;border-radius:10px;pointer-events:auto;box-shadow:0 0 60px rgba(106,27,224,.35)}
 #preview-coming-soon{pointer-events:auto;font-family:var(--serif);font-style:italic;font-size:22px}
+
+/* ---------- designup-fix preview: new order (collections, pinned Selected Work, bio, contact) ---------- */
+.motion #story{height:auto}
+.work-run{padding:0}
+.work-stage{position:relative;padding:96px var(--pad) 64px}
+.work-stage .cap{margin-bottom:24px}
+.motion .work-run{height:260svh;padding:0}
+.motion .work-stage{position:sticky;top:0;height:100svh;overflow:hidden;padding:clamp(80px,10vw,120px) var(--pad) 0}
+.motion .work-stage .ring-wrap{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 45%;margin:0;pointer-events:none}
+.motion .work-stage .ring{display:block;position:absolute;left:50%;top:58%;width:0;height:0;transform-style:preserve-3d}
+.motion .work-stage .card{pointer-events:auto}
+.work-stage{--cw:128px}
+@media (min-width:769px){.work-stage{--cw:210px}}
+.bio-sec .more-grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center}
+@media (max-width:768px){.bio-sec .more-grid{grid-template-columns:1fr}}
+.bio-sec .about-card{width:min(70vw,380px);margin:0;perspective:900px}
+.bio-sec .about-card img{border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(106,27,224,.35);transform:rotateY(-10deg) rotateX(4deg);animation:bioFloat 7s ease-in-out infinite}
+@keyframes bioFloat{50%{transform:rotateY(6deg) rotateX(-2deg) translateY(-8px)}}
+.bio-sec h2{font-size:clamp(30px,3.4vw,52px);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin-bottom:16px}
+.bio-sec h2 em{background:linear-gradient(90deg,var(--mag),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.more-preview{font-size:clamp(18px,1.7vw,24px);line-height:1.5;color:#fff;margin-bottom:18px}
+.more-body{border-top:1px solid rgba(255,255,255,.12);padding-top:18px}
+.more-body p{font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:var(--soft);margin-bottom:14px}
+@media (prefers-reduced-motion: reduce){.bio-sec .about-card img{animation:none}}
+.motion .bio-sec .about-card{position:relative;left:auto;top:auto;width:min(70vw,380px)}
+.bio-sec{overflow:hidden}
